@@ -26,7 +26,7 @@ Built with C#, ASP.NET Core Minimal APIs, and .NET, the application aims to prov
 - **Language:** C#
 - **Framework:** ASP.NET Core Minimal API
 - **Runtime:** .NET
-- **API Documentation:** OpenAPI / Swagger
+- **API Documentation:** OpenAPI / Scalar
 - **Database:** TBD
 - **External APIs:** Weather and ski condition data providers
 - **Testing:** xUnit / NUnit
@@ -107,6 +107,10 @@ The following endpoints represent the proposed API structure. Update this sectio
 | GET | `/api/resorts/nearby?latitude={lat}&longitude={lon}` | Find nearby resorts |
 | GET | `/api/resorts/compare?ids={ids}` | Compare selected resorts |
 | GET | `/api/recommendations/daily` | Retrieve daily resort recommendations |
+
+### Scalar UI
+
+To check API endpoints, go to [your localhost]/scalar/v1.
 
 ### Example Request
 
