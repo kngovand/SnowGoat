@@ -110,7 +110,7 @@ The following endpoints represent the proposed API structure. Update this sectio
 
 ### Scalar UI
 
-To check API endpoints, go to [your localhost]/scalar/v1.
+To check API endpoints, go to `https://localhost:[YOUR_PORT_HERE]/scalar/v1`.
 
 ### Example Request
 
