@@ -1,5 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using SnowGoat.web.Endpoints;
+using SnowGoat.web.Persistence;
 using SnowGoat.web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,9 +12,9 @@ builder.Services.AddRazorPages();
 //Add services for Scalar endpoints
 builder.Services.AddOpenApi();
 
-// Add services for Entity Framework Core with SQLite
-// builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//     options.UseSqlite(builder.Configuration.GetConnectionString("SqliteConnection")));
+// Add services for Entity Framework Core with NeonDB
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("NeonDb")));
 
 builder.Services.AddScoped<ResortService>();
 
@@ -30,6 +32,9 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+// Map the resort endpoints
+app.MapResortEndpoints(); 
+
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -42,6 +47,5 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
-app.MapResortEndpoints(); // Map the resort endpoints
 
 app.Run();

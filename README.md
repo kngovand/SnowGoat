@@ -27,7 +27,7 @@ Built with C#, ASP.NET Core Minimal APIs, and .NET, the application aims to prov
 - **Framework:** ASP.NET Core Minimal API
 - **Runtime:** .NET
 - **API Documentation:** OpenAPI / Scalar
-- **Database:** TBD
+- **Database:** NeonDB
 - **External APIs:** Weather and ski condition data providers
 - **Testing:** xUnit / NUnit
 - **Version Control:** Git and GitHub
@@ -83,12 +83,12 @@ Example configuration:
     "SkiConditionsBaseUrl": ""
   },
   "ConnectionStrings": {
-    "DefaultConnection": ""
+    "NeonDb": ""
   }
 }
 ```
 
-**Security:** Never commit real API keys, passwords, or database credentials to source control.
+**Security:** NeonDB credentials are currently saved in user secrets. Will be moved later on to Azure Key Vault.
 
 ## 📡 API Endpoints
 
@@ -98,6 +98,7 @@ The following endpoints represent the proposed API structure. Update this sectio
 |---|---|---|
 | GET | `/` | API welcome message |
 | GET | `/health` | Health check |
+| GET | `/scalar` | Scalar UI |
 | GET | `/api/resorts` | Retrieve all ski resorts |
 | GET | `/api/resorts/{id}` | Retrieve a resort by ID |
 | GET | `/api/resorts/{id}/conditions` | Retrieve current mountain conditions |
@@ -110,7 +111,7 @@ The following endpoints represent the proposed API structure. Update this sectio
 
 ### Scalar UI
 
-To check API endpoints, go to `https://localhost:[YOUR_PORT_HERE]/scalar/v1`.
+To test API endpoints, go to `https://localhost:[YOUR_PORT_HERE]/scalar/v1`.
 
 ### Example Request
 
@@ -190,8 +191,6 @@ SkiDayApi/
 ├── appsettings.json
 └── README.md
 ```
-
-This is a suggested structure. A smaller application can define its endpoints directly in `Program.cs`.
 
 ## 🧪 Testing
 
