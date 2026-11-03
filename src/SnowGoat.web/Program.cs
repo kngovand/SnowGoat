@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication;    
+using Microsoft.Extensions.DependencyInjection;
 using Scalar.AspNetCore;
 using SnowGoat.web.Endpoints;
 using SnowGoat.web.Persistence;
@@ -11,6 +13,10 @@ builder.Services.AddRazorPages();
 
 //Add services for Scalar endpoints
 builder.Services.AddOpenApi();
+
+//Add services for authentication
+// builder.Services.AddAuthentication().AddJwtBearer();
+// builder.Services.AddAuthorization();
 
 // Add services for Entity Framework Core with NeonDB
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -35,6 +41,8 @@ app.UseRouting();
 // Map the resort endpoints
 app.MapResortEndpoints(); 
 
+// Map the authentication endpoints
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
