@@ -15,8 +15,8 @@ builder.Services.AddRazorPages();
 builder.Services.AddOpenApi();
 
 //Add services for authentication
-builder.Services.AddAuthentication().AddJwtBearer();
-builder.Services.AddAuthorization();
+// builder.Services.AddAuthentication().AddJwtBearer();
+// builder.Services.AddAuthorization();
 
 // Add services for Entity Framework Core with NeonDB
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
