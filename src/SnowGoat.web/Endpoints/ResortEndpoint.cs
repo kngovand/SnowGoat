@@ -1,11 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http.HttpResults;
 using SnowGoat.web.Models;
 using SnowGoat.web.Services;
-using SnowGoat.web.Persistence;
 
 namespace SnowGoat.web.Endpoints
 {
@@ -15,11 +9,11 @@ namespace SnowGoat.web.Endpoints
         {
             var resortGroup = app.MapGroup("/api/resort");
 
-            resortGroup.MapGet("", Get);
-            resortGroup.MapGet("/{id}", GetResortById);
+            resortGroup.MapGet("", Get); 
+            resortGroup.MapGet("/{id}", GetById); 
             resortGroup.MapPost("/", Post);
-            resortGroup.MapPut("/{id}", PutResortById);
-            resortGroup.MapDelete("/{id}", DeleteResortById);
+            resortGroup.MapPut("/{id}", PutById);
+            resortGroup.MapDelete("/{id}", DeleteById);
         }
 
         private static async Task<IResult> Get(ResortService resortService)
@@ -29,7 +23,7 @@ namespace SnowGoat.web.Endpoints
             return Results.Ok(results);
         }
 
-        private static async Task<IResult> GetResortById(ResortService resortService, int id)
+        private static async Task<IResult> GetById(ResortService resortService, int id)
         {
             var results = await resortService.GetResortByIdAsync(id);
 
@@ -38,7 +32,7 @@ namespace SnowGoat.web.Endpoints
                 : Results.NotFound();
         }
 
-        private static async Task<IResult> DeleteResortById(ResortService resortService, int id)
+        private static async Task<IResult> DeleteById(ResortService resortService, int id)
         {
             var results = await resortService.DeleteResortByIdAsync(id);
             
@@ -47,9 +41,9 @@ namespace SnowGoat.web.Endpoints
                 : Results.NotFound();
         }
 
-        private static async Task<IResult> PutResortById(ResortService resortService, int id, Resort resort)
+        private static async Task<IResult> PutById(ResortService resortService, Resort resort, int id)
         {
-            var results = await resortService.PutResortByIdAsync(id, resort);
+            var results = await resortService.PutResortByIdAsync(resort, id);
             
             return results is not null 
                 ? Results.Ok(results) 

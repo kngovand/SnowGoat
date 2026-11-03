@@ -1,5 +1,4 @@
 namespace SnowGoat.web.Models;
-
 public class LiftDetails
 {
     public int? Id { get; set; }

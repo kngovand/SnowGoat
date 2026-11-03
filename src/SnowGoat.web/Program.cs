@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;    
-using Microsoft.Extensions.DependencyInjection;
 using Scalar.AspNetCore;
 using SnowGoat.web.Endpoints;
 using SnowGoat.web.Persistence;
