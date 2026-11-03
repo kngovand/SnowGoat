@@ -17,21 +17,51 @@ namespace SnowGoat.web.Endpoints
 
             resortGroup.MapGet("", Get);
             resortGroup.MapGet("/{id}", GetResortById);
+            resortGroup.MapPost("/", Post);
+            resortGroup.MapPut("/{id}", PutResortById);
+            resortGroup.MapDelete("/{id}", DeleteResortById);
         }
 
         private static async Task<IResult> Get(ResortService resortService)
         {
-            var resorts = await resortService.GetAllResortsAsync();
+            var results = await resortService.GetAllResortsAsync();
 
-            return Results.Ok(resorts);
+            return Results.Ok(results);
         }
 
         private static async Task<IResult> GetResortById(ResortService resortService, int id)
         {
-            var resort = await resortService.GetResortByIdAsync(id);
+            var results = await resortService.GetResortByIdAsync(id);
 
-            return resort is not null 
-                ? Results.Ok(resort) 
+            return results is not null 
+                ? Results.Ok(results) 
+                : Results.NotFound();
+        }
+
+        private static async Task<IResult> DeleteResortById(ResortService resortService, int id)
+        {
+            var results = await resortService.DeleteResortByIdAsync(id);
+            
+            return results is not null 
+                ? Results.Ok(results) 
+                : Results.NotFound();
+        }
+
+        private static async Task<IResult> PutResortById(ResortService resortService, int id, Resort resort)
+        {
+            var results = await resortService.PutResortByIdAsync(id, resort);
+            
+            return results is not null 
+                ? Results.Ok(results) 
+                : Results.NotFound();
+        }
+
+        private static async Task<IResult> Post(ResortService resortService, Resort resort)
+        {
+            var results = await resortService.PostResortAsync(resort);
+            
+            return results is not null 
+                ? Results.Ok(results) 
                 : Results.NotFound();
         }
 
