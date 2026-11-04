@@ -16,23 +16,18 @@ namespace SnowGoat.web.Services
 
         public async Task<List<Resort>> GetAllResortsAsync()
         {
-            var resorts = await _context.Resorts
-                .Select(r => r)
-                .ToListAsync();
-                
+            var resorts = await _context.Resorts.ToListAsync();
             return resorts;
         }
 
         public async Task<Resort?> GetResortByIdAsync(int id)
         {
-            var resort = await _context.Resorts
-                .Where(r => r.Id == id)
-                .FirstOrDefaultAsync();
+            var resort = await _context.Resorts.FindAsync(id);
 
             return resort;
         }
 
-        public async Task<Resort?> PutResortByIdAsync(int id, Resort resort)
+        public async Task<Resort?> PutResortByIdAsync(Resort resort, int id)
         {
 
             var existingResort = await _context.Resorts
@@ -55,9 +50,7 @@ namespace SnowGoat.web.Services
 
         public async Task<Resort?> DeleteResortByIdAsync(int id)
         {
-            var resort = await _context.Resorts
-                .Where(r => r.Id == id)
-                .FirstOrDefaultAsync();
+            var resort = await _context.Resorts.FindAsync(id);
 
             if (resort != null)
             {

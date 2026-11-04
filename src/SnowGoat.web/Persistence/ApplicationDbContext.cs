@@ -13,5 +13,20 @@ namespace SnowGoat.web.Persistence
             : base(options)
         { }
         public DbSet<Resort> Resorts { get; set; }
+        public DbSet<WeatherConditions> WeatherConditions { get; set; }
+        public DbSet<LiftDetails> LiftDetails { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<WeatherConditions>()
+                .HasOne(weather => weather.Resort)
+                .WithMany()
+                .HasForeignKey(weather => weather.ResortId);
+
+            modelBuilder.Entity<LiftDetails>()
+                .HasOne(lift => lift.Resort)
+                .WithMany()
+                .HasForeignKey(lift => lift.ResortId);
+        }
     }
 }

@@ -2,7 +2,11 @@ namespace SnowGoat.web.Models;
 
 public class LiftDetails
 {
-    public int? Id { get; set; }
+    public int Id { get; set; }
+
+    public int ResortId { get; set; }
+
+    public Resort Resort { get; set; } = null!;
 
     public int? TotalLifts { get; set; }
 
