@@ -1,4 +1,5 @@
 namespace SnowGoat.web.Models;
+
 public class Resort
 {
     public int Id { get; set; }

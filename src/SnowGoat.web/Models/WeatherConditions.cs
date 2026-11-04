@@ -4,6 +4,10 @@ public class WeatherConditions
 {
     public int Id { get; set; }
 
+    public int ResortId { get; set; }
+
+    public Resort Resort { get; set; } = null!;
+
     public double? TemperatureFahrenheit { get; set; }
 
     public string? Forecast { get; set; } = string.Empty;

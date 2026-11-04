@@ -11,7 +11,7 @@ namespace SnowGoat.web.Endpoints
 
             resortGroup.MapGet("", Get); 
             resortGroup.MapGet("/{id}", GetById); 
-            resortGroup.MapPost("/", Post);
+            resortGroup.MapPost("", Post);
             resortGroup.MapPut("/{id}", PutById);
             resortGroup.MapDelete("/{id}", DeleteById);
         }
@@ -54,9 +54,7 @@ namespace SnowGoat.web.Endpoints
         {
             var results = await resortService.PostResortAsync(resort);
             
-            return results is not null 
-                ? Results.Ok(results) 
-                : Results.NotFound();
+            return Results.Created($"/api/resort/{results.Id}", results);
         }
 
     }
