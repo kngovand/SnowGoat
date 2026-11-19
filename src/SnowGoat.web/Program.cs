@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;    
 using Scalar.AspNetCore;
-using SnowGoat.web.Endpoints;
 using SnowGoat.web.Persistence;
 using SnowGoat.web.Services;
 
@@ -21,9 +20,10 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("NeonDb")));
 
-builder.Services.AddScoped<ResortService>();
-builder.Services.AddScoped<LiftDetailsService>();
-builder.Services.AddScoped<WeatherConditionsService>();
+builder.Services
+    .AddScoped<ResortService>()
+    .AddScoped<LiftDetailsService>()
+    .AddScoped<WeatherConditionsService>();
 
 var app = builder.Build();
 
@@ -40,9 +40,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 // Map endpoints
-app.MapResortEndpoints(); 
-app.MapWeatherConditionsEndpoints();
-app.MapLiftDetailsEndpoints();
+app.MapApplicationEndpoints();
 
 // Map the authentication endpoints
 // app.UseAuthentication();

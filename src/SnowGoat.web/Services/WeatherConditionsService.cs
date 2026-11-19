@@ -16,6 +16,11 @@ namespace SnowGoat.web.Services
 
         public async Task<List<WeatherConditions>> GetAllWeatherConditionsAsync(int resortId)
         {
+            var resort = await _context.Resorts.FindAsync(resortId);
+            
+            if (resort is null)
+                return new List<WeatherConditions>();
+
             var weatherConditions = await _context.WeatherConditions
                 .Where(weather => weather.ResortId == resortId)
                 .OrderByDescending(weather => weather.ObservedAt)
@@ -27,6 +32,12 @@ namespace SnowGoat.web.Services
 
         public async Task<WeatherConditions?> GetLatestWeatherConditionsAsync(int resortId)
         {
+
+            var resort = await _context.Resorts.FindAsync(resortId);
+            
+            if (resort is null)
+                return null;
+
             var weatherCondition = await _context.WeatherConditions
                 .Where(weather => weather.ResortId == resortId && weather.ObservedAt != null)
                 .OrderByDescending(weather => weather.ObservedAt)
@@ -38,6 +49,11 @@ namespace SnowGoat.web.Services
 
         public async Task<WeatherConditions?> GetWeatherConditionsByIdAsync(int resortId, int id)
         {
+            var resort = await _context.Resorts.FindAsync(resortId);
+            
+            if (resort is null)
+                return null;
+
             var weatherCondition = await _context.WeatherConditions
                 .FirstOrDefaultAsync(weather => weather.ResortId == resortId && weather.Id == id);
 
@@ -49,13 +65,11 @@ namespace SnowGoat.web.Services
             WeatherConditions weatherCondition)
         {
             var resort = await _context.Resorts.FindAsync(resortId);
+            
             if (resort is null)
-            {
                 return null;
-            }
 
             weatherCondition.ResortId = resortId;
-            weatherCondition.Resort = resort;
 
             var results = await _context.WeatherConditions.AddAsync(weatherCondition);
             await _context.SaveChangesAsync();

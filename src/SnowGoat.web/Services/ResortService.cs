@@ -7,7 +7,6 @@ namespace SnowGoat.web.Services
     public class ResortService
     {
         private readonly ApplicationDbContext _context;
-
         // Receiving via dependency injection, supplied from the application's service container
         public ResortService(ApplicationDbContext context)
         {
@@ -17,6 +16,7 @@ namespace SnowGoat.web.Services
         public async Task<List<Resort>> GetAllResortsAsync()
         {
             var resorts = await _context.Resorts.ToListAsync();
+
             return resorts;
         }
 
@@ -29,7 +29,6 @@ namespace SnowGoat.web.Services
 
         public async Task<Resort?> PutResortByIdAsync(Resort resort, int id)
         {
-
             var existingResort = await _context.Resorts
                 .Where(r => r.Id == id)
                 .FirstOrDefaultAsync();
@@ -63,9 +62,10 @@ namespace SnowGoat.web.Services
 
         public async Task<Resort?> PostResortAsync(Resort resort)
         {
-            var results = await _context.Resorts.AddAsync(resort);
+            var resortAdded = await _context.Resorts.AddAsync(resort);
             await _context.SaveChangesAsync();
-            return results.Entity;
+            
+            return resortAdded.Entity;
         }
     }
 }

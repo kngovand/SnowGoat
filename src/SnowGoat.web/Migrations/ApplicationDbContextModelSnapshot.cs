@@ -17,7 +17,7 @@ namespace SnowGoat.Web.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.22")
+                .HasAnnotation("ProductVersion", "9.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -62,18 +62,21 @@ namespace SnowGoat.Web.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("text");
 
                     b.Property<string>("Location")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("WebsiteUrl")
                         .HasColumnType("text");
@@ -95,7 +98,8 @@ namespace SnowGoat.Web.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("Forecast")
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime?>("ObservedAt")
                         .HasColumnType("timestamp with time zone");
@@ -109,7 +113,7 @@ namespace SnowGoat.Web.Migrations
                     b.Property<double?>("SnowfallLast48Hours")
                         .HasColumnType("double precision");
 
-                    b.Property<double>("SnowfallLast7Days")
+                    b.Property<double?>("SnowfallLast7Days")
                         .HasColumnType("double precision");
 
                     b.Property<double?>("TemperatureFahrenheit")
@@ -124,31 +128,20 @@ namespace SnowGoat.Web.Migrations
 
             modelBuilder.Entity("SnowGoat.web.Models.LiftDetails", b =>
                 {
-                    b.HasOne("SnowGoat.web.Models.Resort", "Resort")
-                        .WithMany("LiftDetails")
+                    b.HasOne("SnowGoat.web.Models.Resort", null)
+                        .WithMany()
                         .HasForeignKey("ResortId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Resort");
                 });
 
             modelBuilder.Entity("SnowGoat.web.Models.WeatherConditions", b =>
                 {
-                    b.HasOne("SnowGoat.web.Models.Resort", "Resort")
-                        .WithMany("WeatherConditions")
+                    b.HasOne("SnowGoat.web.Models.Resort", null)
+                        .WithMany()
                         .HasForeignKey("ResortId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Resort");
-                });
-
-            modelBuilder.Entity("SnowGoat.web.Models.Resort", b =>
-                {
-                    b.Navigation("LiftDetails");
-
-                    b.Navigation("WeatherConditions");
                 });
 #pragma warning restore 612, 618
         }
