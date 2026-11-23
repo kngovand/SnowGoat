@@ -62,13 +62,19 @@ Ensure you have installed:
    dotnet restore
    ```
 
-4. Run the application:
+4. Configure the database connection:
 
    ```bash
-   dotnet run
+   dotnet user-secrets set "ConnectionStrings:NeonDb" "<your-postgresql-connection-string>" --project src/SnowGoat.Web
    ```
 
-5. Open the local URL displayed in the terminal to access the API.
+5. Run the application:
+
+   ```bash
+   dotnet run --project src/SnowGoat.Web
+   ```
+
+6. Open the local URL displayed in the terminal to access Scalar and the API.
 
 ### Configuration
 
@@ -97,8 +103,8 @@ The following endpoints represent the proposed API structure. Update this sectio
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | API welcome message |
-| GET | `/health` | Health check |
-| GET | `/scalar` | Scalar UI |
+| GET | `/health` | Application health check |
+| GET | `/scalar/v1` | Scalar UI |
 | GET | `/api/resort` | Retrieve all ski resorts |
 | POST | `/api/resort` | Create a ski resort |
 | GET | `/api/resort/{id}` | Retrieve a ski resort by ID |
@@ -258,7 +264,7 @@ The API should return appropriate HTTP status codes and consistent error respons
 - [ ] Develop a daily recommendation engine.
 - [ ] Add location-based resort discovery.
 - [ ] Implement caching and API resilience.
-- [ ] Add automated tests and CI/CD.
+- [ ] Expand automated tests and CI/CD.
 - [ ] Deploy the API to a cloud platform.
 
 ## 🤝 Contributing

@@ -23,7 +23,9 @@ namespace SnowGoat.web.Endpoints
 
             var results = await liftDetailsService.GetAllLiftDetailsAsync(resortId);
 
-            return Results.Ok(results);
+            return results is not null
+                ? Results.Ok(results)
+                : Results.NotFound("Resort not found.");
         }
 
         private static async Task<IResult> GetLatest(LiftDetailsService liftDetailsService, int resortId)
@@ -60,6 +62,7 @@ namespace SnowGoat.web.Endpoints
             int resortId,
             LiftDetails liftDetails)
         {
+            liftDetails.ResortId = resortId;
             var errors = new List<ValidationResult>();
 
             var isValid = Validator.TryValidateObject(
@@ -84,6 +87,9 @@ namespace SnowGoat.web.Endpoints
             }
 
             var results = await liftDetailsService.PostLiftDetailsAsync(resortId, liftDetails);
+
+            if (results is null)
+                return Results.NotFound("Resort not found.");
 
             return Results.Created($"/api/resort/{resortId}/liftdetails/{results.Id}", results);
         }

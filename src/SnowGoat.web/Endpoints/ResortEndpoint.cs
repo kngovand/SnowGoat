@@ -53,6 +53,25 @@ namespace SnowGoat.web.Endpoints
             if (id <= 0)
                 return Results.BadRequest("Resort ID must be a positive integer.");
 
+            var errors = new List<ValidationResult>();
+            var isValid = Validator.TryValidateObject(
+                resort,
+                new ValidationContext(resort),
+                errors,
+                validateAllProperties: true);
+
+            if (!isValid)
+            {
+                return Results.ValidationProblem(
+                    errors
+                        .SelectMany(error => error.MemberNames.Select(name =>
+                            new { name, error.ErrorMessage }))
+                        .GroupBy(error => error.name)
+                        .ToDictionary(
+                            group => group.Key,
+                            group => group.Select(error => error.ErrorMessage ?? "Invalid value").ToArray()));
+            }
+
             var results = await resortService.PutResortByIdAsync(resort, id);
             
             return results is not null 

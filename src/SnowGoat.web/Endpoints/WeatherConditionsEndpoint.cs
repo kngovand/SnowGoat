@@ -25,7 +25,9 @@ namespace SnowGoat.web.Endpoints
 
             var results = await weatherConditionsService.GetAllWeatherConditionsAsync(resortId);
 
-            return Results.Ok(results);
+            return results is not null
+                ? Results.Ok(results)
+                : Results.NotFound("Resort not found.");
         }
 
         private static async Task<IResult> GetLatest(
@@ -64,6 +66,7 @@ namespace SnowGoat.web.Endpoints
             int resortId,
             WeatherConditions weatherConditions)
         {
+            weatherConditions.ResortId = resortId;
             var errors = new List<ValidationResult>();
 
             var isValid = Validator.TryValidateObject(

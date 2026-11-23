@@ -6,7 +6,6 @@ public class WeatherConditions
 {
     public int Id { get; set; }
 
-    [Range(1, int.MaxValue, ErrorMessage = "Resort id must be a positive integer.")]
     public int ResortId { get; set; }
 
     [Range(-100, 150, ErrorMessage = "Temperature must be between -100 and 150 degrees Fahrenheit.")]

@@ -14,12 +14,12 @@ namespace SnowGoat.web.Services
             _context = context;
         }
 
-        public async Task<List<WeatherConditions>> GetAllWeatherConditionsAsync(int resortId)
+        public async Task<List<WeatherConditions>?> GetAllWeatherConditionsAsync(int resortId)
         {
             var resort = await _context.Resorts.FindAsync(resortId);
             
             if (resort is null)
-                return new List<WeatherConditions>();
+                return null;
 
             var weatherConditions = await _context.WeatherConditions
                 .Where(weather => weather.ResortId == resortId)

@@ -60,7 +60,7 @@ namespace SnowGoat.web.Services
             return resort;
         }
 
-        public async Task<Resort?> PostResortAsync(Resort resort)
+        public async Task<Resort> PostResortAsync(Resort resort)
         {
             var resortAdded = await _context.Resorts.AddAsync(resort);
             await _context.SaveChangesAsync();

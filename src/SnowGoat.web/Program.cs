@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication;    
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Scalar.AspNetCore;
 using SnowGoat.web.Persistence;
 using SnowGoat.web.Services;
@@ -20,9 +20,12 @@ builder.Services
     .AddScoped<ResortService>()
     .AddScoped<LiftDetailsService>()
     .AddScoped<WeatherConditionsService>();
+builder.Services.AddHealthChecks();
 
 //Add services for authentication
-builder.Services.AddAuthentication().AddJwtBearer();
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -41,6 +44,7 @@ app.UseRouting();
 
 // Map endpoints
 app.MapApplicationEndpoints();
+app.MapHealthChecks("/health");
 
 app.UseAuthentication();
 app.UseAuthorization();

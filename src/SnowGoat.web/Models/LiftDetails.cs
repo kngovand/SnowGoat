@@ -6,8 +6,6 @@ public class LiftDetails
 {
     public int Id { get; set; }
 
-    [Required]
-    [Range(1, int.MaxValue, ErrorMessage = "Resort id must be a positive integer.")]
     public int ResortId { get; set; }
 
     [Range(0, 500, ErrorMessage = "Total lifts must be a non-negative integer.")]
