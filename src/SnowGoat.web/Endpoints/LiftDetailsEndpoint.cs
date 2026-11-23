@@ -13,7 +13,7 @@ namespace SnowGoat.web.Endpoints
             liftDetailsGroup.MapGet("", Get);
             liftDetailsGroup.MapGet("/latest", GetLatest);
             liftDetailsGroup.MapGet("/{id}", GetById);
-            liftDetailsGroup.MapPost("", Post);
+            liftDetailsGroup.MapPost("", Post).RequireAuthorization();
         }
 
         private static async Task<IResult> Get(LiftDetailsService liftDetailsService, int resortId)

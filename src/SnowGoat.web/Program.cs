@@ -12,10 +12,6 @@ builder.Services.AddRazorPages();
 //Add services for Scalar endpoints
 builder.Services.AddOpenApi();
 
-//Add services for authentication
-// builder.Services.AddAuthentication().AddJwtBearer();
-// builder.Services.AddAuthorization();
-
 // Add services for Entity Framework Core with NeonDB
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("NeonDb")));
@@ -24,6 +20,10 @@ builder.Services
     .AddScoped<ResortService>()
     .AddScoped<LiftDetailsService>()
     .AddScoped<WeatherConditionsService>();
+
+//Add services for authentication
+builder.Services.AddAuthentication().AddJwtBearer();
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -42,9 +42,8 @@ app.UseRouting();
 // Map endpoints
 app.MapApplicationEndpoints();
 
-// Map the authentication endpoints
-// app.UseAuthentication();
-// app.UseAuthorization();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapRazorPages()
