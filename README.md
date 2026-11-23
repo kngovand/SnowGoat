@@ -6,7 +6,7 @@ A C# ASP.NET Core Minimal API that helps skiers find the best resort for their d
 
 **SnowGoat** is a RESTful API designed to simplify ski day planning. It brings together resort and mountain conditions to help users make informed decisions about where to ski.
 
-Built with C#, ASP.NET Core Minimal APIs, and .NET, the application aims to provide a centralised source of information for comparing ski resorts and finding the best conditions for the day.
+Built with C#, ASP.NET Core Minimal APIs, and .NET, the application aims to provide a central source of information for comparing ski resorts and finding the best conditions for the day.
 
 ## ✨ Features
 
@@ -26,7 +26,7 @@ Built with C#, ASP.NET Core Minimal APIs, and .NET, the application aims to prov
 - **Language:** C#
 - **Framework:** ASP.NET Core Minimal API
 - **Runtime:** .NET
-- **API Documentation:** OpenAPI / Scalar
+- **API Documentation:** Scalar
 - **Database:** NeonDB
 - **External APIs:** Weather and ski condition data providers
 - **Testing:** xUnit / NUnit
@@ -99,15 +99,20 @@ The following endpoints represent the proposed API structure. Update this sectio
 | GET | `/` | API welcome message |
 | GET | `/health` | Health check |
 | GET | `/scalar` | Scalar UI |
-| GET | `/api/resorts` | Retrieve all ski resorts |
-| GET | `/api/resorts/{id}` | Retrieve a resort by ID |
-| GET | `/api/resorts/{id}/conditions` | Retrieve current mountain conditions |
-| GET | `/api/resorts/{id}/weather` | Retrieve weather and forecasts |
-| GET | `/api/resorts/{id}/lifts` | Retrieve lift operating status |
-| GET | `/api/resorts/{id}/trails` | Retrieve trail status |
-| GET | `/api/resorts/nearby?latitude={lat}&longitude={lon}` | Find nearby resorts |
-| GET | `/api/resorts/compare?ids={ids}` | Compare selected resorts |
-| GET | `/api/recommendations/daily` | Retrieve daily resort recommendations |
+| GET | `/api/resort` | Retrieve all ski resorts |
+| POST | `/api/resort` | Create a ski resort |
+| GET | `/api/resort/{id}` | Retrieve a ski resort by ID |
+| PUT | `/api/resort/{id}` | Update a ski resort by ID |
+| DELETE | `/api/resort/{id}` | Delete a ski resort by ID |
+| GET | `/api/resort/{resortId}/weatherconditions` | Retrieve weather conditions for a resort |
+| POST | `/api/resort/{resortId}/weatherconditions` | Create weather conditions for a resort |
+| GET | `/api/resort/{resortId}/weatherconditions/latest` | Retrieve the latest weather conditions for a resort |
+| GET | `/api/resort/{resortId}/weatherconditions/{id}` | Retrieve a specific weather condition record for a resort |
+| GET | `/api/resort/{resortId}/liftdetails` | Retrieve lift details for a resort |
+| POST | `/api/resort/{resortId}/liftdetails` | Create lift details for a resort |
+| GET | `/api/resort/{resortId}/liftdetails/latest` | Retrieve the latest lift details for a resort |
+| GET | `/api/resort/{resortId}/liftdetails/{id}` | Retrieve a specific lift details record for a resort |
+
 
 ### Scalar UI
 
@@ -167,28 +172,33 @@ Future iterations may support custom user preferences and a weighted scoring sys
 
 ## 🏗️ Project Structure
 
-Example project layout:
+Project layout:
 
 ```text
-SkiDayApi/
+snowgoat-api/
 ├── Endpoints/
 │   ├── ResortEndpoints.cs
-│   ├── WeatherEndpoints.cs
+│   ├── WeatherConditionsEndpoints.cs
+│   ├── LiftDetails.cs
 │   └── RecommendationEndpoints.cs
 ├── Models/
 │   ├── Resort.cs
 │   ├── SnowConditions.cs
 │   ├── WeatherConditions.cs
-│   └── LiftStatus.cs
+│   └── LiftDetails.cs
 ├── Services/
 │   ├── ResortService.cs
-│   ├── WeatherService.cs
+│   ├── WeatherConditionsService.cs
+│   └── LiftDetailsService.cs
 │   └── RecommendationService.cs
 ├── Data/
 │   └── ApplicationDbContext.cs
 ├── Tests/
+├── Extensions/
+│   └── ApplicationExtensions.cs
 ├── Program.cs
 ├── appsettings.json
+├── appsettings.Development.json
 └── README.md
 ```
 
@@ -239,7 +249,7 @@ The API should return appropriate HTTP status codes and consistent error respons
 
 ## 🗺️ Roadmap
 
-- [ ] Implement core resort endpoints.
+- [x] Implement core resort endpoints.
 - [ ] Integrate weather data.
 - [ ] Integrate snowfall and snow-depth reports.
 - [ ] Add lift and trail status tracking.
