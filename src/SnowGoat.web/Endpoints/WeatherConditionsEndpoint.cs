@@ -13,7 +13,7 @@ namespace SnowGoat.web.Endpoints
             weatherConditionsGroup.MapGet("", Get);
             weatherConditionsGroup.MapGet("/latest", GetLatest);
             weatherConditionsGroup.MapGet("/{id}", GetById);
-            weatherConditionsGroup.MapPost("", Post);
+            weatherConditionsGroup.MapPost("", Post).RequireAuthorization();
         }
 
         private static async Task<IResult> Get(

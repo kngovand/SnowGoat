@@ -12,9 +12,9 @@ namespace SnowGoat.web.Endpoints
 
             resortGroup.MapGet("", Get); 
             resortGroup.MapGet("/{id}", GetById); 
-            resortGroup.MapPost("", Post);
-            resortGroup.MapPut("/{id}", PutById);
-            resortGroup.MapDelete("/{id}", DeleteById);
+            resortGroup.MapPost("", Post).RequireAuthorization();
+            resortGroup.MapPut("/{id}", PutById).RequireAuthorization();
+            resortGroup.MapDelete("/{id}", DeleteById).RequireAuthorization();
         }
 
         private static async Task<IResult> Get(ResortService resortService)
